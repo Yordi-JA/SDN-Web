@@ -1,0 +1,348 @@
+/* --- VARIABLES --- */
+:root {
+    --bg-color: #eef0f5; 
+    --nav-bg: #f2f2f7; 
+    --text-dark: #1c1c1e; 
+    --text-light: #BDBDBD; 
+    --white-card: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-color);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+    color: var(--text-dark);
+}
+
+.app-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/* --- VISTAS (PÁGINAS) --- */
+.view {
+    display: none;
+    padding: 90px 20px 120px; 
+    max-width: 800px; /* Ancho estándar para lectura */
+    margin: 0 auto;
+}
+
+#ps.view {
+    max-width: 1000px; 
+}
+
+.view.active {
+    display: block;
+}
+
+/* Animaciones separadas para evitar saltos en el título */
+.view.active .content {
+    animation: slideUpFade 0.4s ease forwards;
+}
+
+.view.active header {
+    animation: simpleFade 0.3s ease forwards;
+}
+
+@keyframes slideUpFade {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes simpleFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ==========================================
+   TÍTULO FIJO EN LA ESQUINA SUPERIOR IZQUIERDA
+   ========================================== */
+header {
+    position: absolute;
+    top: 25px; 
+    left: 2%; 
+    width: auto;
+    padding: 0;
+    z-index: 50;
+}
+
+header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0;
+    text-align: left;
+    color: var(--text-dark);
+    letter-spacing: -0.5px;
+}
+
+/* --- ELEMENTOS DE CONTENIDO --- */
+.main-home { 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center; 
+    margin-top: 10px; 
+    min-height: calc(100vh - 230px); 
+}
+
+.profile-pic { 
+    width: 130px; 
+    height: 130px; 
+    border-radius: 50%; 
+    margin: 0 auto 20px; 
+    display: block; 
+    object-fit: cover; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
+    transition: transform 0.3s ease-out, box-shadow 0.3s ease-out, margin-bottom 0.3s ease-out; 
+    cursor: pointer;
+}
+
+.profile-pic:hover {
+    transform: scale(1.3); 
+    margin-bottom: 50px; 
+    box-shadow: 0 15px 25px rgba(0,0,0,0.15); 
+}
+
+.display-name { font-size: 24px; margin: 0; }
+.tagline { color: #8e8e93; font-size: 15px; margin: 5px 0; }
+
+.info-card { 
+    background: var(--white-card); 
+    border-radius: 16px; 
+    padding: 10px 20px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02); 
+    margin-bottom: 20px; 
+}
+.list-row { padding: 15px 0; border-bottom: 1px solid #f2f2f7; text-align: left; }
+.list-row label { font-size: 12px; color: #8e8e93; font-weight: 600; text-transform: uppercase; }
+.list-row p { margin: 5px 0 0; font-size: 16px; }
+
+/* ==========================================
+   NUEVO CALENDARIO (CON HORAS Y TEXTO)
+   ========================================== */
+.calendar-grid { 
+    display: grid; 
+    grid-template-columns: 85px repeat(7, 1fr); 
+    gap: 8px; 
+    align-items: center; 
+}
+
+.day-name { 
+    font-size: 11px; 
+    font-weight: 800; 
+    color: #8e8e93; 
+    text-align: center; 
+    padding-bottom: 5px; 
+}
+
+.time-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #8e8e93;
+    text-align: right;
+    padding-right: 8px;
+    white-space: nowrap; 
+}
+
+.cell { 
+    min-height: 55px; 
+    background: #f2f2f7; 
+    border-radius: 8px; 
+    display: flex; 
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 11px; 
+    padding: 4px;
+    word-break: break-word;
+}
+
+.cell.active { 
+    background: #2075f5; 
+    color: #ffffff; 
+    font-weight: bold; 
+}
+
+/* =========================================================
+   BARRA DE NAVEGACIÓN ESTILO "PÍLDORA"
+   ========================================================= */
+
+.nav-pill {
+    position: fixed;
+    bottom: 40px; 
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--nav-bg); 
+    display: flex;
+    padding: 6px; 
+    border-radius: 50px; 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); 
+    z-index: 1000;
+}
+
+.tab-btn {
+    background: transparent; 
+    border: none;
+    color: var(--text-light); 
+    font-weight: 700;
+    font-size: 15px;
+    padding: 12px 24px;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tab-btn.active {
+    background-color: var(--white-card);
+    color: var(--text-dark);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); 
+}
+
+/* ==========================================
+   REDES SOCIALES Y BOTÓN 6G
+   ========================================== */
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 25px; 
+    margin-top: auto; 
+    margin-bottom: 20px; 
+}
+
+.social-icon {
+    width: 30px;
+    height: 30px;
+    fill: #8e8e93; 
+    transition: transform 0.3s ease, fill 0.3s ease; 
+}
+
+.social-links a:hover .social-icon {
+    transform: scale(1.15); 
+    fill: var(--text-dark); 
+}
+
+/* Botón 6G */
+.btn-6g {
+    margin-top: auto; /* Empuja el botón y los enlaces hacia abajo */
+    margin-bottom: 20px;
+    padding: 10px 20px;
+    background-color: #2075F5;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-6g:hover {
+    background-color: #1a5bbf;
+    transform: scale(1.05);
+}
+
+/* ==========================================
+   CURRICULUM ZONE
+   ========================================== */
+.curriculum-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px; 
+  padding: 10px;
+}
+
+.curriculum-image {
+  width: 150px; 
+  height: 150px;
+  object-fit: cover; 
+  border-radius: 8px; 
+  border: 2px solid #F2F2F7; 
+}
+
+.pdf-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  background-color: #2075F5; 
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.pdf-icon {
+  width: 20px;
+  height: 20px;
+  fill: white;
+}
+
+/* ==========================================
+   MODAL (VENTANA EMERGENTE 6G)
+   ========================================== */
+.modal-overlay {
+    display: none; /* Oculto por defecto */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Fondo oscuro semitransparente */
+    z-index: 2000; /* Por encima de todo */
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background-color: var(--white-card);
+    padding: 30px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 600px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    animation: modalScaleIn 0.3s ease forwards;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    color: var(--text-dark);
+}
+
+.modal-body {
+    color: #333;
+    line-height: 1.6;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    color: #8e8e93;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+}
+
+.close-btn:hover {
+    color: var(--text-dark);
+}
+
+@keyframes modalScaleIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
